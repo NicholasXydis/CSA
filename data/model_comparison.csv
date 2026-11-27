@@ -1,0 +1,16 @@
+Model,Family,Explainable,R2 (16 drivers),R2 (84 questions),R2 50+ people (84 questions),AUC struggling (84 questions),Seconds (84 questions),Used in report
+Blend (ridge + SVR + LightGBM + EBM),Ensemble,No,0.753,0.829,0.883,0.951,NaN,Comparison only
+Ridge,Linear,Yes,0.752,0.839,0.888,0.95,0.0,Radar (84 questions) + Compass cross-check
+Elastic net,Linear,Yes,0.751,0.839,0.888,0.95,0.1,Comparison only
+Monotone boosting,Tree ensemble,Partly,0.741,,,,,Comparison only
+Random forest,Tree ensemble,Partly,0.74,0.813,0.869,0.945,3.1,Comparison only
+EBM (Microsoft Research),Glass-box,Yes,0.739,0.785,0.838,0.941,3.5,Compass (16 drivers)
+Extra trees,Tree ensemble,Partly,0.738,0.813,0.869,0.945,1.5,Comparison only
+XGBoost,Tree ensemble,Partly,0.735,0.825,0.878,0.948,5.3,Comparison only
+Gradient boosting (scikit-learn),Tree ensemble,Partly,0.734,0.822,0.876,0.946,2.6,Comparison only
+LightGBM (Microsoft),Tree ensemble,Partly,0.734,0.822,0.874,0.947,11.0,Comparison only
+Neural network (MLP),Neural network,No,0.733,0.703,0.792,0.91,2.6,Comparison only
+Support vector (SVR),Kernel,No,0.721,0.775,0.848,0.947,1.0,Comparison only
+k-nearest neighbours,Distance,Partly,0.719,0.753,0.804,0.933,0.0,Comparison only
+"Mitra (Hugging Face, pretrained)",Pretrained transformer,No,0.688,,,,,Comparison only (one test round; ridge 0.678 on the same round; ~637 s)
+"TabPFN (Hugging Face, pretrained)",Pretrained transformer,No,,,,,,Not run (licence acceptance required)
