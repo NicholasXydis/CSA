@@ -70,11 +70,19 @@ def out_of_fold(make, X, y, groups):
     return predictions, fold
 
 
-def conformal(y, p, n, fold) -> dict:
+def covered(y, p, n, fold) -> np.ndarray:
     score = np.abs(y - p) * np.sqrt(n)
-    coverage = [np.mean(np.abs(y[fold == k] - p[fold == k]) <= np.quantile(score[fold != k], 0.9) / np.sqrt(n[fold == k]))
-                for k in range(FOLDS.n_splits)]
-    return {"coverage": float(np.mean(coverage)), "q90": float(np.quantile(score, 0.9))}
+    inside = np.zeros(len(y), bool)
+    for k in range(FOLDS.n_splits):
+        test = fold == k
+        inside[test] = np.abs(y[test] - p[test]) <= np.quantile(score[~test], 0.9) / np.sqrt(n[test])
+    return inside
+
+
+def conformal(y, p, n, fold) -> dict:
+    inside = covered(y, p, n, fold)
+    return {"coverage": float(np.mean([inside[fold == k].mean() for k in range(FOLDS.n_splits)])),
+            "q90": float(np.quantile(np.abs(y - p) * np.sqrt(n), 0.9))}
 
 
 def radar(teams: pl.DataFrame, questions: list[str]):

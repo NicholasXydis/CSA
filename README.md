@@ -22,42 +22,36 @@ Space Agency, which teams do better than expected, and what would help each team
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/duckdb/duckdb-original.svg" alt="DuckDB" width="52" height="52">
   &nbsp;&nbsp;
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/scikitlearn/scikitlearn-original.svg" alt="scikit-learn" width="52" height="52">
-  &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original.svg" alt="Jupyter" width="52" height="52">
-  &nbsp;&nbsp;
-  <img src="https://cdn.simpleicons.org/uv" alt="uv" width="52" height="52">
-  &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytest/pytest-original.svg" alt="pytest" width="52" height="52">
-  &nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="GitHub Actions" width="52" height="52">
 </p>
 
 <p align="center">
-  <strong>20 CSA teams</strong> &nbsp;|&nbsp;
-  <strong>3,559 teams compared</strong> &nbsp;|&nbsp;
-  <strong>84% explained on unseen departments</strong> &nbsp;|&nbsp;
-  <strong>One command</strong>
+  <strong>615 CSA staff</strong> &nbsp;|&nbsp;
+  <strong>20 teams</strong> &nbsp;|&nbsp;
+  <strong>67 departments compared</strong> &nbsp;|&nbsp;
+  <strong>84% of team differences explained</strong>
 </p>
-
-[![ci](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
 <br>
 
 <img src="powerbi/overview.png" alt="The Overview page: CSA leads on engagement, but ratings of change fell 17 points since 2022" width="100%">
 
+**[See all 6 pages (PDF)](powerbi/CSA%20Change%20Map.pdf)** &nbsp;&nbsp;|&nbsp;&nbsp; **[See how the models were chosen (notebook)](lab/model_lab.ipynb)**
+
 </div>
 
 ## Findings
 
-- **Ratings of change fell 17 points since 2022.** 43% of CSA staff say change is managed well, down from 60%, and CSA's
-  lead over the public service has almost gone.
-- **It isn't felt evenly.** The Space Utilization branch holds the four lowest results across 10 workplace themes, and
-  executives rate change lowest of any group, at 22%.
-- **The mission carries CSA.** Its engagement is 4.6 points above what its working conditions predict, the highest of 67
+- **Ratings of change fell 17 points since 2022.** 43% of CSA staff say change is managed well, down from 60%, and
+  executives rate it lowest at 22%.
+- **Approvals are a CSA problem.** 55% say there are too many approval stages, against 42% across the public service.
+- **Space Utilization struggles most.** It holds CSA's four lowest results, and Sun-Earth System Sciences is below the
+  public-service median on all 10 themes.
+- **The mission carries CSA.** Engagement is 4.6 points higher than its working conditions predict, the highest of 67
   departments.
-- **Involvement and recognition matter most** for engagement, across 3,580 public-service teams.
+- **Involvement and recognition matter most.** They're linked to engagement more than any other theme, across about
+  3,600 public-service teams.
 
-## Run it
+## Run It
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these in the project folder. They are
 the same on Mac, Linux and Windows, and the first one installs Python 3.13 and every package.
@@ -103,7 +97,7 @@ the same on Mac, Linux and Windows, and the first one installs Python 3.13 and e
 | Model | What it does | Result on departments it never saw |
 | --- | --- | --- |
 | **Radar** | Ridge regression on 84 questions predicts each team's engagement | Explains 84% of the differences between teams |
-| **Normal range** | Split-conformal intervals show how far a team can sit from its prediction by chance | Held 90% of the time |
+| **Normal range** | Split-conformal intervals show how far a team can sit from its prediction by chance | Held 90% of the time overall, 74% for teams of 150 or more |
 | **Compass** | An Explainable Boosting Machine on 16 questions finds the theme that would help most | Explains 74%, and agrees with ridge on 11 of 15 teams |
 | **Mission cushion** | A mixed-effects model compares each department with what its conditions predict | CSA +4.6 points, first of 67 |
 
@@ -132,20 +126,18 @@ CSA/
 
 ## Tech Stack
 
-| Area | Stack |
-| --- | --- |
-| Data | Python 3.13, Polars, DuckDB |
-| Models | scikit-learn, InterpretML, statsmodels |
-| Report | Power BI project files (PBIR and TMDL), DAX |
-| Quality | pytest, Ruff, GitHub Actions on Windows, Mac and Linux |
-| Tooling | uv, Jupyter |
+| Part | Built with | What it does |
+| --- | --- | --- |
+| **Data** | Python, Polars, DuckDB | Downloads the open survey and turns it into one row per team, about 3,600 teams |
+| **Models** | scikit-learn, InterpretML, statsmodels | Predicts each team's engagement, finds what would help it most, and compares departments |
+| **Report** | Power BI | 6 pages and 64 DAX measures with titles that update themselves, all generated from Python |
 
 ## Responsible Use
 
-- **Links, not causes.** The themes and engagement come from the same survey.
-- **Small teams are noisy.** Their normal ranges are wider, and the survey hides groups under 10 people.
-- **No personal information.** Team-level percentages only, and equity-group breakdowns are left out on purpose.
-- **Not for evaluating people.** It is for starting conversations, never for ranking managers or individuals.
+- **No personal information.** Team-level percentages only, equity groups are left out on purpose, and the survey hides
+  groups under 10 people.
+- **For starting conversations.** The links are strong but not proven causes, and the report is never for ranking
+  managers or individuals.
 
 ## License
 
