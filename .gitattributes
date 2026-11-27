@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.pbix binary
+*.pdf binary
+*.png binary
+*.parquet binary
+
+uv.lock linguist-generated
+*.ipynb linguist-documentation
